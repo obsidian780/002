@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wildlife volunteer registration</title>
+<meta name="viewport"
+ content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Wildlife volunteer registration</h1>
+<form id="entry" action="confirm.php" method="post">
+<table>
+<tr><td><label for="name">Full name</label></td>
+<td><input type="text" id="name"
+ name="name" required></td></tr>
+<tr><td><label for="email">Email</label></td>
+<td><input type="email" id="email"
+ name="email" required></td></tr>
+<tr><td><label for="phone">Mobile number</label></td>
+<td><input type="tel" id="phone"
+ name="phone" required></td></tr>
+<tr><td><label for="place">City</label></td>
+<td><input type="text" id="place"
+ name="place" required></td></tr>
+<tr><td><label for="activity">Volunteer activity</label></td>
+<td><select id="activity" name="activity" required>
+<option value="">Choose</option>
+<option>Bird count</option>
+<option>Trail clean-up</option>
+<option>Visitor support</option>
+</select></td></tr>
+<tr><td><label for="slot">Preferred shift</label></td>
+<td><select id="slot" name="slot" required>
+<option value="">Choose</option>
+<option>Morning</option>
+<option>Afternoon</option>
+</select></td></tr>
+</table>
+<p id="error"></p>
+<button>Register</button>
+</form>
+</main>
+<script src="jquery.min.js"></script>
+<script>
+$("#entry").submit(function() {
+    let phone = $("#phone").val();
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        $("#error").text("Enter a valid 10-digit mobile number.");
+        return false;
+    }
+    return true;
+});
+$("#phone").on("input", function() {
+    $("#error").text("");
+});
+</script>
+</body>
+</html>

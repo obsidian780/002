@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Birding guide</title>
+<meta name="viewport"
+ content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<a href="index.html">Home</a>
+<a href="details.html">Sanctuaries</a>
+<a href="plan.html">Birding guide</a>
+</nav>
+<main>
+<h1>Birding guide</h1>
+<p>Choose a habitat to find a sanctuary and a bird to watch for.</p>
+<form onsubmit="findBird(); return false;">
+<label>Habitat <select id="choice" required>
+<option value="">Select an option</option>
+<option value="0">Shallow water</option>
+<option value="1">Woodland</option>
+<option value="2">Estuary</option>
+</select></label>
+<p><button>Find birds</button></p>
+</form>
+<h2 id="result"></h2>
+</main>
+<script>
+function findBird() {
+    let choice = document.getElementById("choice").value;
+    let answer = "";
+    if (choice == "0") answer = "Reed Lake — Herons";
+    if (choice == "1") answer = "Hill Grove — Hornbills";
+    if (choice == "2") answer = "Salt Creek — Kingfishers";
+    document.getElementById("result").textContent = answer;
+}
+</script>
+</body>
+</html>
